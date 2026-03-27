@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LyeLens AI - Launch</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#ffb4ac",
+                        "on-primary-fixed": "#001a40",
+                        "on-tertiary-fixed-variant": "#93000d",
+                        "background": "#111318",
+                        "tertiary-container": "#ffb4ac",
+                        "secondary-container": "#18a659",
+                        "on-background": "#e2e2e8",
+                        "on-tertiary": "#690006",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#00285a",
+                        "surface-container-high": "#282a2e",
+                        "on-primary": "#002f67",
+                        "error-container": "#93000a",
+                        "inverse-surface": "#e2e2e8",
+                        "surface-container-low": "#1a1c20",
+                        "on-tertiary-container": "#5c0005",
+                        "surface": "#111318",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#333539",
+                        "surface-container": "#1e2024",
+                        "on-secondary-container": "#003115",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "on-secondary-fixed": "#00210c",
+                        "tertiary-fixed": "#ffdad6",
+                        "primary-container": "#468fff",
+                        "surface-container-lowest": "#0c0e12",
+                        "primary-fixed": "#d7e2ff",
+                        "on-secondary": "#00391a",
+                        "surface-dim": "#111318",
+                        "primary-fixed-dim": "#acc7ff",
+                        "surface-variant": "#333539",
+                        "on-surface": "#e2e2e8",
+                        "on-surface-variant": "#c1c6d6",
+                        "secondary-fixed": "#7efba4",
+                        "on-primary-fixed-variant": "#004591",
+                        "outline-variant": "#414754",
+                        "inverse-on-surface": "#2f3035",
+                        "on-secondary-fixed-variant": "#005228",
+                        "on-tertiary-fixed": "#410002",
+                        "surface-bright": "#37393e",
+                        "primary": "#acc7ff",
+                        "secondary": "#61de8a",
+                        "outline": "#8b91a0",
+                        "inverse-primary": "#005cbd",
+                        "surface-tint": "#acc7ff",
+                        "secondary-fixed-dim": "#61de8a"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { 
+                        "DEFAULT": "0.5rem", 
+                        "lg": "0.75rem", 
+                        "xl": "1rem", 
+                        "2xl": "1.5rem",
+                        "3xl": "2rem",
+                        "full": "9999px" 
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-launch-gradient {
+            background: radial-gradient(circle at 50% -10%, #1e2a44 0%, #111318 60%);
+        }
+        .glass-panel {
+            background: rgba(30, 32, 36, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .tap-highlight-none {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30 min-h-screen flex flex-col antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-surface/80 backdrop-blur-xl border-b border-white/5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary scale-90" data-icon="sensors">sensors</span>
+<span class="font-headline font-extrabold tracking-widest text-primary text-sm uppercase">LyeLens AI</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant text-[22px]" data-icon="settings">settings</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant text-[22px]" data-icon="emergency">emergency</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative flex-grow flex flex-col pt-24 pb-36 bg-launch-gradient overflow-hidden px-6">
+<!-- Hero Section -->
+<section class="mt-4 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">System Ready</span>
+</div>
+<div class="space-y-1">
+<h1 class="font-headline font-extrabold text-7xl leading-[0.85] tracking-tighter text-on-surface">
+                LyeLens<br/>
+<span class="text-on-surface/40">Vision</span>
+</h1>
+<p class="font-body text-on-surface-variant max-w-[280px] text-lg leading-snug pt-4">
+                Augmented Intelligence for critical medical intervention. 
+            </p>
+</div>
+</section>
+<!-- Dynamic Visualization Area -->
+<section class="relative flex-grow flex items-center justify-center my-12">
+<!-- Abstract Radar UI -->
+<div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+<div class="w-72 h-72 border border-primary rounded-full animate-[pulse_4s_infinite]"></div>
+<div class="absolute w-56 h-56 border border-primary/40 rounded-full"></div>
+<div class="absolute w-40 h-40 border border-primary/20 rounded-full"></div>
+</div>
+<!-- Contextual Card -->
+<div class="glass-panel p-6 rounded-3xl border border-white/10 w-full max-w-sm shadow-2xl relative z-10">
+<div class="flex justify-between items-start mb-10">
+<div>
+<span class="block text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant mb-1 opacity-70">Current Status</span>
+<h3 class="text-xl font-bold font-headline text-on-surface">Environment Scan</h3>
+</div>
+<div class="bg-secondary/20 p-1.5 rounded-full">
+<span class="material-symbols-outlined text-secondary text-xl block" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest/40 border border-white/5 p-4 rounded-2xl">
+<span class="block text-[10px] font-bold uppercase text-on-surface-variant mb-2 opacity-60">GPS</span>
+<span class="text-sm font-semibold text-on-surface">Active Lock</span>
+</div>
+<div class="bg-surface-container-lowest/40 border border-white/5 p-4 rounded-2xl">
+<span class="block text-[10px] font-bold uppercase text-on-surface-variant mb-2 opacity-60">Network</span>
+<span class="text-sm font-semibold text-on-surface">5G High</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Primary Action Cluster -->
+<section class="flex flex-col gap-4 max-w-sm mx-auto w-full">
+<button class="group w-full h-24 bg-primary-container text-on-primary-container rounded-3xl flex items-center justify-between px-8 transition-all hover:brightness-105 active:scale-[0.98] shadow-xl shadow-primary/10">
+<div class="text-left">
+<span class="block text-[10px] font-bold uppercase tracking-[0.2em] opacity-70 mb-1">Action Center</span>
+<span class="text-2xl font-extrabold font-headline">Start Emergency</span>
+</div>
+<span class="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform" data-icon="medical_services">medical_services</span>
+</button>
+<button class="group w-full h-20 bg-surface-container-highest/40 border border-white/5 text-secondary rounded-3xl flex items-center justify-between px-8 transition-all hover:bg-surface-container-highest/60 active:scale-[0.98]">
+<span class="text-lg font-bold font-headline">Practice Mode</span>
+<span class="material-symbols-outlined text-2xl group-hover:translate-x-1 transition-transform" data-icon="school">school</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-4 pb-8 bg-surface/90 backdrop-blur-2xl border-t border-white/5 rounded-t-[2.5rem] shadow-2xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 flex-1 tap-highlight-none transition-all hover:text-on-surface" href="#">
+<span class="material-symbols-outlined mb-1.5 text-[26px]" data-icon="front_hand">front_hand</span>
+<span class="font-body text-[10px] font-bold uppercase tracking-widest">Guidance</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-3 flex-1 tap-highlight-none transition-all hover:text-on-surface" href="#">
+<span class="material-symbols-outlined mb-1.5 text-[26px]" data-icon="phone_in_talk">phone_in_talk</span>
+<span class="font-body text-[10px] font-bold uppercase tracking-widest">Call Help</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary-fixed rounded-2xl p-3 flex-1 tap-highlight-none shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined mb-1 text-[26px]" data-icon="query_stats" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+<span class="font-body text-[10px] font-bold uppercase tracking-widest">Analysis</span>
+</a>
+</nav>
+<!-- Decorative background elements -->
+<div class="fixed top-1/4 -right-20 w-80 h-80 bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-1/4 -left-20 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] pointer-events-none"></div>
+</body></html>

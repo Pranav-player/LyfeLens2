@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#ffb4ac",
+              "on-primary-fixed": "#001a40",
+              "on-tertiary-fixed-variant": "#93000d",
+              "background": "#111318",
+              "tertiary-container": "#ff544c",
+              "secondary-container": "#18a659",
+              "on-background": "#e2e2e8",
+              "on-tertiary": "#690006",
+              "error": "#ffb4ab",
+              "on-error-container": "#ffdad6",
+              "on-primary-container": "#00285a",
+              "surface-container-high": "#282a2e",
+              "on-primary": "#002f67",
+              "error-container": "#93000a",
+              "inverse-surface": "#e2e2e8",
+              "surface-container-low": "#1a1c20",
+              "on-tertiary-container": "#5c0005",
+              "surface": "#111318",
+              "on-error": "#690005",
+              "surface-container-highest": "#333539",
+              "surface-container": "#1e2024",
+              "on-secondary-container": "#003115",
+              "tertiary-fixed-dim": "#ffb4ac",
+              "on-secondary-fixed": "#00210c",
+              "tertiary-fixed": "#ffdad6",
+              "primary-container": "#468fff",
+              "surface-container-lowest": "#0c0e12",
+              "primary-fixed": "#d7e2ff",
+              "on-secondary": "#00391a",
+              "surface-dim": "#111318",
+              "primary-fixed-dim": "#acc7ff",
+              "surface-variant": "#333539",
+              "on-surface": "#e2e2e8",
+              "on-surface-variant": "#c1c6d6",
+              "secondary-fixed": "#7efba4",
+              "on-primary-fixed-variant": "#004591",
+              "outline-variant": "#414754",
+              "inverse-on-surface": "#2f3035",
+              "on-secondary-fixed-variant": "#005228",
+              "on-tertiary-fixed": "#410002",
+              "surface-bright": "#37393e",
+              "primary": "#acc7ff",
+              "secondary": "#61de8a",
+              "outline": "#8b91a0",
+              "inverse-primary": "#005cbd",
+              "surface-tint": "#acc7ff",
+              "secondary-fixed-dim": "#61de8a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-panel {
+        background: rgba(17, 19, 24, 0.8);
+        backdrop-filter: blur(24px);
+      }
+      .liquid-glass {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 
+          inset 0 1px 1px rgba(255, 255, 255, 0.2),
+          0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        position: relative;
+        overflow: hidden;
+      }
+      .liquid-glass::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, transparent 50%);
+        pointer-events: none;
+      }
+      .liquid-glass-button-primary {
+        background: linear-gradient(135deg, #468fff 0%, #2563eb 100%);
+        box-shadow: 
+          inset 0 1px 0 rgba(255, 255, 255, 0.4),
+          0 4px 15px rgba(37, 99, 235, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+      }
+      .liquid-glass-button-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 
+          inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          0 4px 15px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+      }
+      body {
+        background-color: #111318;
+        color: #e2e2e8;
+      }
+    </style>
+<style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+</head>
+<body class="font-body antialiased overflow-hidden h-screen w-full flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-surface/60 dark:bg-[#111318]/60 backdrop-blur-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#acc7ff] text-2xl" data-icon="sensors">sensors</span>
+<h1 class="font-manrope font-bold tracking-tight text-[#e2e2e8] text-lg font-black tracking-widest text-[#acc7ff] uppercase">LyeLens AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#acc7ff]/10 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[#acc7ff]" data-icon="emergency">emergency</span>
+</button>
+</div>
+</header>
+<!-- Main Live AR View Canvas -->
+<main class="relative flex-grow flex items-center justify-center pt-16">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-surface-container-lowest flex items-center justify-center">
+<!-- AR HUD Elements -->
+<div class="absolute top-12 left-6 right-6 max-w-4xl mx-auto pointer-events-none">
+<div class="bg-surface-container-high/40 backdrop-blur-md p-4 w-fit rounded-xl border-l-4 border-primary shadow-lg">
+<p class="text-xs font-label uppercase tracking-widest text-on-surface-variant font-semibold">Vitals Detection</p>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-headline font-extrabold text-primary">72</span>
+<span class="text-sm font-label text-on-surface-variant">BPM</span>
+</div>
+</div>
+</div>
+<!-- Pulse Indicators (AR Tracking) -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-32 h-32 rounded-full border-2 border-primary/20 animate-ping"></div>
+<div class="absolute w-24 h-24 rounded-full border-2 border-primary/40"></div>
+<span class="material-symbols-outlined text-primary text-5xl" data-icon="target" style="font-variation-settings: 'FILL' 1;">target</span>
+</div>
+</div>
+<img alt="Medical scenario background" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDst_vBfxgoln4V4ZcwAe5VNLcVkigot3qXzLGMS4tMio5pvD8OLbTqKnuw1FKd8M-RK5b-5cnQFhd8eHQEz8gsDaijjP6vGe3f1QkmBFZh-1v4-GoFvV2qfxo5esM-Ris4GuEAIR1pIUZsKcI675Ohir5r2cfJMz4_HTrysLMvShQg3J0_A1QCQx3OyRQexcQogAPmgTQeRYkhpL_UZEe06WD26U67BWVCnYJXTcBl7xorHPSGanesqQzJzG7FdfszJIjVcZgy8XY"/>
+</div>
+</div>
+<!-- Floating UI Bento (Desktop only) -->
+<div class="z-10 absolute top-24 right-8 w-64 space-y-4 hidden md:block">
+<div class="bg-surface-container-high/60 backdrop-blur-xl p-6 rounded-2xl border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-2" data-icon="check_circle">check_circle</span>
+<p class="font-headline font-bold text-on-surface">Safe Zone Confirmed</p>
+<p class="text-sm text-on-surface-variant mt-1">Environment scanned. No immediate hazards detected.</p>
+</div>
+</div>
+</main>
+<!-- Slide-up Guidance Panel -->
+<section class="fixed bottom-0 left-0 w-full z-[60] flex flex-col items-center">
+<!-- Panel Handle/Indicator -->
+<div class="w-12 h-1 bg-on-surface/20 rounded-full mb-3"></div>
+<div class="w-full liquid-glass rounded-t-[2.5rem] px-6 pt-10 pb-10 flex flex-col gap-6 max-w-4xl mx-auto">
+<!-- Step Header & Icon -->
+<div class="flex items-center gap-5">
+<div class="flex-shrink-0 w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center border border-white/10 shadow-inner">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="medical_services" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
+<p class="text-primary font-label text-[10px] font-bold uppercase tracking-[0.2em]">Step 3 of 6</p>
+</div>
+<h2 class="font-headline font-extrabold text-xl md:text-2xl text-white leading-tight">Apply Direct Pressure to Wound</h2>
+</div>
+</div>
+<!-- Descriptive Guidance -->
+<div class="bg-white/5 backdrop-blur-md p-5 rounded-2xl border border-white/10 shadow-inner">
+<p class="text-on-surface-variant text-base md:text-lg leading-relaxed">
+                    Use a clean cloth or gauze. Press firmly with both hands until bleeding stops. Do not lift to check.
+                </p>
+</div>
+<!-- Large Action Buttons -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+<button class="liquid-glass-button-secondary h-16 flex items-center justify-center gap-4 rounded-xl text-on-surface font-headline font-bold text-lg hover:bg-white/15 transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-2xl transition-transform group-hover:rotate-180 duration-500" data-icon="refresh" style="font-variation-settings: 'FILL' 0;">replay</span>
+                    Repeat Instruction
+                </button>
+<button class="liquid-glass-button-primary h-16 flex items-center justify-center gap-4 rounded-xl text-white font-headline font-bold text-lg hover:opacity-90 transition-all active:scale-95 group">
+                    Next Step
+                    <span class="material-symbols-outlined text-2xl transition-transform group-hover:translate-x-1" data-icon="arrow_forward_ios" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- BottomNavBar (Persistent) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-4 pointer-events-none md:hidden">
+<div class="flex flex-col items-center justify-center bg-[#acc7ff] text-[#111318] rounded-2xl p-3 min-h-[4.5rem] w-full mx-1 pointer-events-auto shadow-xl transition-all duration-300">
+<span class="material-symbols-outlined text-2xl" data-icon="front_hand" style="font-variation-settings: 'FILL' 1;">front_hand</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest mt-1">Guidance</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#e2e2e8] p-3 min-h-[4.5rem] w-full mx-1 pointer-events-auto hover:bg-[#acc7ff]/10 rounded-2xl transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="phone_in_talk">phone_in_talk</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Call Help</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#e2e2e8] p-3 min-h-[4.5rem] w-full mx-1 pointer-events-auto hover:bg-[#acc7ff]/10 rounded-2xl transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="query_stats">query_stats</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Analysis</span>
+</div>
+</nav>
+</body></html>

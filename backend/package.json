@@ -1,0 +1,9 @@
+{
+  "name": "lyfelens-backend-root",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix lyfelens-mobile/lyfeLens-backend run dev",
+    "start": "npm --prefix lyfelens-mobile/lyfeLens-backend start",
+    "test": "npm --prefix lyfelens-mobile/lyfeLens-backend test"
+  }
+}

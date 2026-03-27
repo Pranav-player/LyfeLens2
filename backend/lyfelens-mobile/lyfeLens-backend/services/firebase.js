@@ -1,25 +1,32 @@
-const admin = require('firebase-admin')
-const serviceAccount = require('../serviceAccount.json')
+// Mock Firebase service for development/testing
+// In production, uncomment the code below and configure properly
 
-admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-    databaseURL: 'https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app'
-})
+// const admin = require('firebase-admin')
+// const serviceAccount = require('../serviceAccount.json')
+// admin.initializeApp({
+//     credential: admin.credential.cert(serviceAccount),
+//     databaseURL: 'https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app'
+// })
+// const db = admin.database()
 
-const db = admin.database()
+// Mock in-memory storage for development
+const mockSessions = {}
 
 const saveSession = async (sessionId, data) => {
     try {
-        await db.ref(`sessions/${sessionId}`).set({
+        // Mock implementation - just log and store in memory
+        mockSessions[sessionId] = {
             t: Date.now(),
             condition: data.condition || 'UNKNOWN',
             severity: data.severity || 3,
             lat: data.lat || 0,
             lng: data.lng || 0,
-        })
-        console.log('Session saved:', sessionId)
+            ...data
+        }
+        console.log('✅ Session saved (mock):', sessionId, mockSessions[sessionId])
+        // In production, replace with: await db.ref(`sessions/${sessionId}`).set({...})
     } catch (e) {
-        console.log('Firebase save failed:', e.message)
+        console.log('⚠️  Session save failed:', e.message)
         // Never crash the app if Firebase fails
     }
 }
